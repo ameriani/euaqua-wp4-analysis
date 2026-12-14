@@ -67,6 +67,24 @@ euaqua_export_plot <- function(chart, path, width = 11, height = 6.5) {
     units = "in", dpi = 180, bg = euaqua_neutrals[["background"]])
 }
 
+# Definitive-session wrapper: preserve the pilot builder and its default output.
+# Maximum-count categories share the darker blue, including all ties.
+euaqua_session_frequency_plot <- function(frequency_table, summary, title, phase,
+                                         font_family = NULL) {
+  chart <- euaqua_frequency_plot(frequency_table, summary, title,
+    paste(phase, "questionnaire | definitive Italian focus group, 11 November 2026"), font_family)
+  chart$data$Count_highlight <- ifelse(summary$Valid_mapped_responses > 0L &
+    chart$data$Count == max(chart$data$Count), "Highest count", "Other category")
+  chart$layers[[1L]] <- ggplot2::geom_col(ggplot2::aes(fill = Count_highlight),
+    width = 0.65, show.legend = FALSE)
+  chart + ggplot2::scale_fill_manual(values = c("Highest count" = euaqua_palette[["blue"]],
+      "Other category" = euaqua_palette[["light_blue"]]), guide = "none") +
+    ggplot2::labs(caption = sprintf(paste0("This focus-group sample only. Valid mapped denominator: n = %d.\n",
+      "Total = %d; valid = %d; missing = %d; unmapped = %d. Darker blue marks the highest count, including ties."),
+      summary$Percent_denominator, summary$Total_responses, summary$Valid_mapped_responses,
+      summary$Missing_responses, summary$Unmapped_nonmissing_responses))
+}
+
 theme_euaqua <- function(base_size = 12, base_family = NULL) {
   if (!requireNamespace("ggplot2", quietly = TRUE)) stop("Package ggplot2 is required.")
   if (is.null(base_family)) base_family <- euaqua_font_report()$Resolved_regular_family

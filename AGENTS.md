@@ -113,6 +113,51 @@ question wording with separate English display translations. Flag relevant issue
 before subsequent analyses; do not claim that questionnaire selections alone
 establish every ethical, legal or operational requirement or automatically exclude anyone.
 
+## Definitive Italian focus group: separate PRE and POST checkpoints
+
+The 11 November 2026 session has its own import and preparation scripts. Keep the
+pilot scripts, including `03_describe_qualtrics.R`, and pilot outputs unchanged.
+Definitive-session scripts and later analyses must remain separate from the pilot.
+Save session codebooks and later results separately under
+`outputs/fg-ita-11112026/qualtrics/pre/` and `post/`.
+
+Use QSF question IDs and CSV ImportId metadata to distinguish repeated export tags;
+never merge definitions by tag alone. Compare Word and QSF wording as evidence,
+without assuming either proves the historical administered version. Preserve both.
+Confirm numeric codes with matched exports; Word numbering and QSF choice IDs
+alone do not establish numeric export mappings.
+
+Privately audit repeated submissions but release only pooled findings without PIDs
+or answer profiles. Obtain explicit duplicate-handling and collection-window rules
+before respondent-level descriptives. Do not select the latest, finished or most
+complete submission automatically. Distinct self-reported PIDs do not verify people.
+Do not link PRE and POST or infer consent across them.
+
+Use explicit export time zones in temporal review. StartDate, EndDate and RecordedDate
+have different meanings; later recording alone is not a date-exclusion rule.
+Classify blanks only to the extent supported by definitions and routing evidence.
+RequestResponse prompts allow unanswered items; a blank does not prove display or
+an intentional refusal. Other-text can be conditionally inapplicable without proof
+that the input field was hidden. Keep unexplained blanks visible.
+
+For later definitive charts, use the centralized EUAqua blue for maximum-frequency
+categories, including ties, and light blue for the other categories. Reuse shared
+plot builders/theme, with English display labels and no ordinal scoring or scales.
+No charts or final frequency tables are generated at the definition-review checkpoint.
+
+For subsequent definitive-session analyses, the user's supplied `cleaned` PRE/POST
+worksheets are the intended inputs and constitute their cleaning decisions. Use all
+cleaned records without additional exclusions or automatic deduplication. Retain
+their supplied PIDs. Validate each questionnaire independently through verified
+within-questionnaire identifiers and the updated register; document any register
+PID namespace difference without silently replacing IDs or linking PRE to POST.
+If cleaned lacks ResponseId, a unique verified email bridge to the workbook's `all`
+sheet and its original-export ResponseId is permitted for private validation only.
+Save only aggregate change audits: removals, edits, missing-representation conversions,
+format/order changes and added fields. Never export identifier crosswalks, individual
+before/after values or free text. Earlier raw-import duplicate flags remain provenance
+and do not override the user's revised input selection. Preserve all input files.
+
 ## Saving changes with GitHub Desktop
 
 At the end of every activity that modifies files, inspect the current Git status,
