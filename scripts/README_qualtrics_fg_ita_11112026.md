@@ -1,5 +1,11 @@
 # Definitive Italian focus group: Qualtrics import validation
 
+Checkpoint 2 is documented separately in
+`README_qualtrics_fg_ita_11112026_codebooks.md`; it reviews definitions and pending
+methodological decisions without generating final descriptive results.
+The subsequent supplied-cleaned-input validation and descriptives are documented
+in `README_qualtrics_fg_ita_11112026_cleaned.md` (scripts 07 and 08).
+
 ## Scope and rerun
 
 This is checkpoint 1 only for the 11 November 2026 session. PRE and POST are
